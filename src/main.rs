@@ -41,6 +41,7 @@ async fn main() -> std::io::Result<()> {
                                     <head>
                                         <meta charset="utf-8"/>
                                         <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                                        <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
                                         <script>{r#"(function(){document.documentElement.dataset.js='1';var m=null;try{m=new URLSearchParams(location.search).get('lang')}catch(e){}var s=null;try{s=localStorage.getItem('locale')}catch(e){}var t=(m||s||(navigator.languages&&navigator.languages[0])||navigator.language||'en').toString().toLowerCase();var l=t.indexOf('pt')===0?'pt-BR':'en';document.documentElement.lang=l;document.documentElement.dataset.locale=(l==='pt-BR')?'pt-br':'en'})()"#}</script>
                                         <link rel="preconnect" href="https://fonts.googleapis.com"/>
                                         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>

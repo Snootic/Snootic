@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>snootic-favicon-km</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="pvm-chassis" d="M8 2 L56 2 C59.314 2 62 4.686 62 8 L62 56 C62 59.314 59.314 62 56 62 L8 62 C4.686 62 2 59.314 2 56 L2 8 C2 4.686 4.686 2 8 2 Z" fill="#4a4d50" stroke="#63676b" stroke-width="2" stroke-miterlimit="10"/>
+    <path id="pvm-tally" d="M26 3.5 L38 3.5 C38.552 3.5 39 3.948 39 4.5 L39 4.5 C39 5.052 38.552 5.5 38 5.5 L26 5.5 C25.448 5.5 25 5.052 25 4.5 L25 4.5 C25 3.948 25.448 3.5 26 3.5 Z" fill="#d8dce0"/>
+    <path id="crt-tube" d="M14 8 L50 8 C53.866 8 57 11.134 57 15 L57 41 C57 44.866 53.866 48 50 48 L14 48 C10.134 48 7 44.866 7 41 L7 15 C7 11.134 10.134 8 14 8 Z" fill="#0a0a0a" stroke="#252729" stroke-width="1.5" stroke-miterlimit="10"/>
+    <path id="letter-k" d="M15 17 L15 39 M27 17 L16 28 L28 39" fill="none" stroke="#f8fafc" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="bevel"/>
+    <polyline id="letter-m" points="34,39 34,17 41.5,29 49,17 49,39" fill="none" stroke="#d94a63" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="bevel"/>
+    <path id="btn-1" d="M10 53 L15 53 C15.552 53 16 53.448 16 54 L16 56 C16 56.552 15.552 57 15 57 L10 57 C9.448 57 9 56.552 9 56 L9 54 C9 53.448 9.448 53 10 53 Z" fill="#969ba0"/>
+    <path id="btn-2" d="M19 53 L24 53 C24.552 53 25 53.448 25 54 L25 56 C25 56.552 24.552 57 24 57 L19 57 C18.448 57 18 56.552 18 56 L18 54 C18 53.448 18.448 53 19 53 Z" fill="#969ba0"/>
+    <path id="btn-ent" d="M28 53 L33 53 C33.552 53 34 53.448 34 54 L34 56 C34 56.552 33.552 57 33 57 L28 57 C27.448 57 27 56.552 27 56 L27 54 C27 53.448 27.448 53 28 53 Z" fill="#d94a63"/>
+    <circle id="pwr-led" cx="52.5" cy="55" r="2.5" fill="#72a47c"/>
+  </g>
+</svg>
