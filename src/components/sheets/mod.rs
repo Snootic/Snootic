@@ -13,6 +13,7 @@ fn SheetHead(
     index: usize,
     view_key: &'static str,
     #[prop(default = false)] numeric_meta: bool,
+    #[prop(default = true)] show_meta: bool,
 ) -> impl IntoView {
     let sheet = sheet_at(index);
     view! {
@@ -23,7 +24,9 @@ fn SheetHead(
                 <b>{move || locale::t(sheet.face.name())}</b>
                 {format!(" \u{00b7} {}", sheet.no)}
             </p>
-            <p class="p-meta" class:num=numeric_meta>{move || locale::t(sheet.meta)}</p>
+            {show_meta.then(|| view! {
+                <p class="p-meta" class:num=numeric_meta>{move || locale::t(sheet.meta)}</p>
+            })}
         </div>
     }
 }

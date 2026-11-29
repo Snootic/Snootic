@@ -180,8 +180,6 @@ pub struct Personal {
     pub location: &'static str,
     pub availability: &'static str,
     pub resume: &'static str,
-    pub portrait: &'static str,
-    pub portrait_alt: &'static str,
 }
 
 #[derive(Debug, Clone)]

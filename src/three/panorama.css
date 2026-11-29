@@ -1,3 +1,4 @@
-.pano{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--pano-alpha,.55)}
+.pano{position:fixed;top:var(--tv-t,24px);right:var(--tv-x,28px);bottom:var(--tv-b,58px);left:var(--tv-x,28px);z-index:2;pointer-events:none;opacity:var(--pano-alpha,.78);border-radius:26px;overflow:hidden}
 .pano canvas{display:block;width:100%;height:100%}
+@media (max-width:680px){ .pano{border-radius:14px} }
 @media (prefers-reduced-motion: reduce){ .pano{opacity:.22} }

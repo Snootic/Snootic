@@ -2,13 +2,11 @@ const BLOCKS = {
   "p-id": [
     ".p-head",
     ".macro",
-    ".id-role",
-    ".id-tagline",
-    ".id-avail",
-    ".id-stats",
+    ".id-sub",
+    ".id-bio",
     ".cta-row",
-    ".portrait",
-    ".bio",
+    ".reel",
+    ".id-selected",
   ],
   "p-work": [".p-head", ".work-group", ".work-row"],
   "p-stack": [".p-head", ".legend", ".blk"],
@@ -39,6 +37,74 @@ function glitchAt(u) {
 
 const NS = "http://www.w3.org/2000/svg";
 const running = new WeakMap();
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+/:<>[]";
+const originalText = new WeakMap();
+
+function firstTextNode(el) {
+  if (!el || !el.childNodes) return null;
+  for (const node of el.childNodes) {
+    if (node.nodeType === 3 && node.nodeValue && node.nodeValue.trim().length > 0) {
+      return node;
+    }
+  }
+  return null;
+}
+
+function collectDecodeTargets(panel, segs) {
+  const targets = [];
+  if (!panel.querySelectorAll) return targets;
+  const segByEl = new Map();
+  for (const s of segs) {
+    if (s.el) segByEl.set(s.el, s);
+  }
+  for (const el of panel.querySelectorAll(".p-title, .macro, .w-name, .blk-name")) {
+    const node = firstTextNode(el);
+    if (!node) continue;
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    let owner = el;
+    let seg = segByEl.get(owner);
+    while (!seg && owner && owner !== panel) {
+      owner = owner.parentElement;
+      if (owner) seg = segByEl.get(owner);
+    }
+    targets.push({
+      node,
+      text: originalText.get(node),
+      s0: seg ? seg.s0 : 0,
+      w: seg ? Math.max(seg.w * 1.4, 160) : DURATION * 0.65,
+    });
+  }
+  return targets;
+}
+
+function applyDecode(targets, t) {
+  for (const item of targets) {
+    const p = clamp01((t - item.s0) / item.w);
+    const src = item.text;
+    const locked = Math.floor(src.length * p);
+    let out = "";
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (i < locked || ch === " " || ch === "\n" || ch === "\t") {
+        out += ch;
+      } else {
+        const idx = Math.floor((i * 17 + t * 0.09) % GLYPHS.length);
+        out += GLYPHS[idx];
+      }
+    }
+    item.node.nodeValue = out;
+  }
+}
+
+function restoreDecode(panel) {
+  if (!panel || !panel.querySelectorAll) return;
+  for (const el of panel.querySelectorAll(".p-title, .macro, .w-name, .blk-name")) {
+    const node = firstTextNode(el);
+    if (node && originalText.has(node)) {
+      node.nodeValue = originalText.get(node);
+    }
+  }
+}
 
 const reduced = () =>
   window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -185,6 +251,7 @@ function unset(el, prop) {
 }
 
 function settle(panel) {
+  restoreDecode(panel);
   const svg = panel.querySelector(":scope > .dwg");
   if (svg) svg.replaceChildren();
   panel.removeAttribute("data-plot");
@@ -219,7 +286,11 @@ export function plotSheet(panel) {
   }
 
   const { segs, content } = plan;
+  const decodeTargets = collectDecodeTargets(panel, segs);
   panel.setAttribute("data-plot", "");
+  if (typeof CustomEvent === "function" && typeof window.dispatchEvent === "function") {
+    window.dispatchEvent(new CustomEvent("snootic:plot"));
+  }
 
   for (const s of segs) set_q(s, 0);
   for (const el of content) el.setAttribute("data-blk", "");
@@ -239,6 +310,9 @@ export function plotSheet(panel) {
     if (g !== gx) {
       panel.style.setProperty("--gx", String(r2(g)));
       gx = g;
+    }
+    if (decodeTargets.length > 0) {
+      applyDecode(decodeTargets, t);
     }
 
     let i = cursor;

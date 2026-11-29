@@ -6,26 +6,9 @@ use crate::components::record::Records;
 use crate::components::sheets::{
     contact::Contact, identity::Identity, stack::Stack, track::Track, work::Work,
 };
-use crate::libs::browser::{document_opt, el};
 use crate::libs::locale::{self, Locale};
 use crate::structs::{PortfolioContent, SHEETS};
 use crate::three::Panorama;
-
-fn measure_dim() {
-    let Some(doc) = document_opt() else {
-        return;
-    };
-    let Ok(Some(h1)) = doc.query_selector("#p-id .macro") else {
-        return;
-    };
-    let width = h1.get_bounding_client_rect().width().round();
-    if let Some(dim) = el("dim") {
-        let _ = dim.set_attribute("style", &format!("--dim-w:{width}px"));
-    }
-    if let Some(val) = el("dim-val") {
-        val.set_text_content(Some(&format!("{} px", width as i64)));
-    }
-}
 
 #[component]
 pub fn Shell(content: PortfolioContent) -> impl IntoView {
@@ -68,7 +51,6 @@ pub fn Shell(content: PortfolioContent) -> impl IntoView {
         let _ = nav.plot.get();
         plot_active(nav);
         measure_scroll(nav);
-        measure_dim();
     });
 
     crate::components::input::mount(nav, frame_ref);
@@ -81,15 +63,127 @@ pub fn Shell(content: PortfolioContent) -> impl IntoView {
 
         <Panorama/>
 
+        <div class="tv-cabinet">
+            <div class="pvm-top" aria-hidden="true">
+                <span class="pvm-mark">"HR Trinitron"</span>
+                <span class="pvm-tally"></span>
+                <span class="pvm-mark">"Multiformat"</span>
+            </div>
+            <div class="tv-tube" aria-hidden="true"></div>
+            <div class="pvm-under" aria-hidden="true">
+                <span class="pvm-badge">"SNOOTIC"</span>
+                <span class="pvm-status">
+                    <span class="pvm-led-wrap"><span class="pvm-led pvm-led-sby"></span>"STANDBY"</span>
+                    <span class="pvm-led-wrap"><span class="pvm-led pvm-led-pwr"></span>"POWER"</span>
+                </span>
+            </div>
+            <div class="tv-chin">
+                <span class="pvm-handle pvm-handle-l" aria-hidden="true"></span>
+                <div class="pvm-left">
+                    <div class="pvm-knobs" aria-hidden="true">
+                        <span class="pvm-knob-wrap"><span class="pvm-k-lbl">"CHROMA"</span><span class="pvm-knob"></span></span>
+                        <span class="pvm-knob-wrap"><span class="pvm-k-lbl">"BRIGHT"</span><span class="pvm-knob"></span></span>
+                        <span class="pvm-knob-wrap"><span class="pvm-k-lbl">"CONTRAST"</span><span class="pvm-knob"></span></span>
+                    </div>
+                    <nav class="tv-channels js-only" aria-label=move || locale::t("app.stations.aria")>
+                        {sheets
+                            .iter()
+                            .enumerate()
+                            .map(|(i, sheet)| {
+                                view! {
+                                    <button
+                                        type="button"
+                                        class="tv-ch"
+                                        title=move || locale::t(sheet.title)
+                                        aria-label=move || format!("{} {}", sheet.no, locale::t(sheet.title))
+                                        aria-current=move || {
+                                            if nav.booted.get() && nav.sheet.get() == i {
+                                                "true"
+                                            } else {
+                                                "false"
+                                            }
+                                        }
+                                        on:click=move |_| {
+                                            let cur = nav.sheet.get_untracked();
+                                            let dir = if i >= cur {
+                                                crate::structs::Direction::Left
+                                            } else {
+                                                crate::structs::Direction::Right
+                                            };
+                                            nav.go(i, dir);
+                                        }
+                                    >
+                                        <span class="tv-ch-led" aria-hidden="true"></span>
+                                        <span class="tv-ch-num num">{sheet.no}</span>
+                                    </button>
+                                }
+                            })
+                            .collect_view()}
+                    </nav>
+                </div>
+                <div class="pvm-right js-only">
+                    <div class="pvm-dpad" role="group" aria-label="Cube direction controls">
+                        <button
+                            type="button"
+                            class="pvm-btn pvm-btn-esc"
+                            title="Cancel preview / Close"
+                            aria-label="Cancel preview or close"
+                            on:click=move |_| nav.escape()
+                        >"CLR"</button>
+                        <button
+                            type="button"
+                            class="pvm-btn pvm-btn-up"
+                            aria-label="Rotate cube up"
+                            on:click=move |_| nav.preview_dir(crate::structs::Direction::Up)
+                        >"\u{25b2}"</button>
+                        <button
+                            type="button"
+                            class="pvm-btn pvm-btn-ent"
+                            title="Commit face"
+                            aria-label="Open previewed face"
+                            on:click=move |_| nav.commit()
+                        >"ENT"</button>
+                        <button
+                            type="button"
+                            class="pvm-btn pvm-btn-left"
+                            aria-label="Rotate cube left"
+                            on:click=move |_| nav.preview_dir(crate::structs::Direction::Left)
+                        >"\u{25c0}"</button>
+                        <button
+                            type="button"
+                            class="pvm-btn pvm-btn-down"
+                            aria-label="Rotate cube down"
+                            on:click=move |_| nav.preview_dir(crate::structs::Direction::Down)
+                        >"\u{25bc}"</button>
+                        <button
+                            type="button"
+                            class="pvm-btn pvm-btn-right"
+                            aria-label="Rotate cube right"
+                            on:click=move |_| nav.preview_dir(crate::structs::Direction::Right)
+                        >"\u{25b6}"</button>
+                    </div>
+                    <button
+                        type="button"
+                        class="pvm-pwr-btn"
+                        aria-pressed=move || if nav.tv_on.get() { "true" } else { "false" }
+                        title="Power"
+                        aria-label="Toggle TV power"
+                        on:click=move |_| nav.toggle_tv()
+                    >
+                        <span class="pvm-k-lbl">"POWER"</span>
+                        <span class="pvm-pwr-cap"></span>
+                    </button>
+                </div>
+                <span class="pvm-handle pvm-handle-r" aria-hidden="true"></span>
+            </div>
+        </div>
+
         <svg class="sprite" aria-hidden="true" focusable="false">
             <defs>
                 <symbol id="dim-arrow" viewBox="0 0 28 8">
                     <path d="M1 4h26" stroke="currentColor" stroke-width="1"/>
                     <path d="M7 1L1.5 4 7 7z" fill="currentColor"/>
                     <path d="M21 1l5.5 3L21 7z" fill="currentColor"/>
-                </symbol>
-                <symbol id="arrow-head" viewBox="0 0 6 7">
-                    <path d="M6 0L0 3.5 6 7z" fill="currentColor"/>
                 </symbol>
                 <pattern
                     id="dwg45"
@@ -112,7 +206,17 @@ pub fn Shell(content: PortfolioContent) -> impl IntoView {
 
         <Instrument nav=nav/>
 
-        <div class="frame" id="frame" node_ref=frame_ref>
+        <div
+            class="frame"
+            id="frame"
+            node_ref=frame_ref
+            class:is-tv-boot=move || nav.tv_boot.get()
+            on:animationend=move |ev: leptos::web_sys::AnimationEvent| {
+                if ev.animation_name() == "tv-on" {
+                    nav.tv_boot.set(false);
+                }
+            }
+        >
             <header class="head">
                 <a class="brand" href="#p-id">
                     <span class="brand-mark" aria-hidden="true">

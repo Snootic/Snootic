@@ -35,8 +35,6 @@ const PERSONAL: Personal = Personal {
     location: "content.personal.location",
     availability: "content.personal.availability",
     resume: "https://resources.coisas-mais-estranhas.com.br/public/share/i9Aua4CFMyN4sqNtm9vLRQ",
-    portrait: "/assets/img_me_1.jpg",
-    portrait_alt: "content.personal.portrait_alt",
 };
 
 /// The networks the owner can be reached on, in the order the contact sheet draws
@@ -366,55 +364,6 @@ const STACK: &[StackCell] = &[
 const PROJECTS: &[Project] = &[
     Project {
         no: "01",
-        id: "proj-1",
-        title: "content.project.01.title",
-        brief: "content.project.01.brief",
-        detail: "content.project.01.detail",
-        tags: &[
-            "content.project.01.tag.1",
-            "content.project.01.tag.2",
-            "content.project.01.tag.3",
-            "content.project.01.tag.4",
-            "content.project.01.tag.5",
-            "content.project.01.tag.6",
-            "content.project.01.tag.7",
-            "content.project.01.tag.8",
-            "content.project.01.tag.9",
-        ],
-        featured: true,
-        kind: "content.project.01.kind",
-        source: Some("https://git.coisas-mais-estranhas.com.br/snootic/minecraft-server-builder"),
-        live: Some("https://minecraft.coisas-mais-estranhas.com.br"),
-        plates: &[
-            Plate {
-                no: "01",
-                label: "content.project.01.plate.1",
-                image: Some("/assets/work/mc-mod-browser.webp"),
-            },
-            Plate {
-                no: "02",
-                label: "content.project.01.plate.2",
-                image: Some("/assets/work/mc-modpack-chosen.webp"),
-            },
-            Plate {
-                no: "03",
-                label: "content.project.01.plate.3",
-                image: Some("/assets/work/mc-selection-summary.webp"),
-            },
-            Plate {
-                no: "04",
-                label: "content.project.01.plate.4",
-                image: Some("/assets/work/mc-build-server.webp"),
-            },
-            Plate {
-                no: "05",
-                label: "content.project.01.plate.5",
-                image: Some("/assets/work/mc-startup-script.webp"),
-            },
-        ],
-    },
-    Project {
-        no: "02",
         id: "proj-2",
         title: "content.project.02.title",
         brief: "content.project.02.brief",
@@ -461,6 +410,55 @@ const PROJECTS: &[Project] = &[
                 no: "05",
                 label: "content.project.02.plate.5",
                 image: Some("/assets/work/mutaria-resize.webp"),
+            },
+        ],
+    },
+    Project {
+        no: "02",
+        id: "proj-1",
+        title: "content.project.01.title",
+        brief: "content.project.01.brief",
+        detail: "content.project.01.detail",
+        tags: &[
+            "content.project.01.tag.1",
+            "content.project.01.tag.2",
+            "content.project.01.tag.3",
+            "content.project.01.tag.4",
+            "content.project.01.tag.5",
+            "content.project.01.tag.6",
+            "content.project.01.tag.7",
+            "content.project.01.tag.8",
+            "content.project.01.tag.9",
+        ],
+        featured: true,
+        kind: "content.project.01.kind",
+        source: Some("https://git.coisas-mais-estranhas.com.br/snootic/minecraft-server-builder"),
+        live: Some("https://minecraft.coisas-mais-estranhas.com.br"),
+        plates: &[
+            Plate {
+                no: "01",
+                label: "content.project.01.plate.1",
+                image: Some("/assets/work/mc-mod-browser.webp"),
+            },
+            Plate {
+                no: "02",
+                label: "content.project.01.plate.2",
+                image: Some("/assets/work/mc-modpack-chosen.webp"),
+            },
+            Plate {
+                no: "03",
+                label: "content.project.01.plate.3",
+                image: Some("/assets/work/mc-selection-summary.webp"),
+            },
+            Plate {
+                no: "04",
+                label: "content.project.01.plate.4",
+                image: Some("/assets/work/mc-build-server.webp"),
+            },
+            Plate {
+                no: "05",
+                label: "content.project.01.plate.5",
+                image: Some("/assets/work/mc-startup-script.webp"),
             },
         ],
     },

@@ -34,7 +34,8 @@ pub fn ImportMap() -> impl IntoView {
                                         <script type="importmap">
                                             {r#"{
                                                 "imports": {
-                                                    "three": "https://unpkg.com/three@0.183.1/build/three.module.js"
+                                                    "three": "https://unpkg.com/three@0.183.1/build/three.module.js",
+                                                    "three/addons/": "https://unpkg.com/three@0.183.1/examples/jsm/"
                                                 }
                                             }"#}
                                         </script>

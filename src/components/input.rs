@@ -128,11 +128,11 @@ fn wheel(nav: Nav, target: &web_sys::EventTarget) {
         if nav.open.get_untracked().is_some() || scrolls {
             return;
         }
-        let d = if ev.delta_y().abs() >= ev.delta_x().abs() {
-            ev.delta_y()
-        } else {
-            ev.delta_x()
-        };
+        let horizontal = ev.delta_x().abs() > ev.delta_y().abs();
+        if !ev.shift_key() && !horizontal {
+            return;
+        }
+        let d = if horizontal { ev.delta_x() } else { ev.delta_y() };
         if d == 0.0 {
             return;
         }

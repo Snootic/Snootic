@@ -65,11 +65,6 @@ en = "Download résumé"
 pt = "Baixar currículo"
 pt-BR = "Baixar currículo"
 
-[sheets.identity.figure]
-en = "FIG. 00 / São Paulo, Brazil"
-pt = "FIG. 00 / São Paulo, Brasil"
-pt-BR = "FIG. 00 / São Paulo, Brasil"
-
 [sheets.identity.brief]
 en = "Professional summary"
 pt = "Resumo profissional"

@@ -51,6 +51,8 @@ pub struct Nav {
     pub closing: RwSignal<bool>,
     pub rest: RwSignal<bool>,
     pub plot: RwSignal<u32>,
+    pub tv_on: RwSignal<bool>,
+    pub tv_boot: RwSignal<bool>,
     /// Per panel: whether its body actually scrolls, so the cue is honest.
     pub scrolls: RwSignal<[bool; SHEETS.len()]>,
     /// Per panel: where it is revealed from — the direction the view moved. Kept
@@ -72,6 +74,8 @@ impl Nav {
             closing: RwSignal::new(false),
             rest: RwSignal::new(true),
             plot: RwSignal::new(0),
+            tv_on: RwSignal::new(true),
+            tv_boot: RwSignal::new(false),
             scrolls: RwSignal::new([false; SHEETS.len()]),
             reveal: RwSignal::new(SHEETS.map(|s| s.reveal)),
         }
@@ -172,6 +176,22 @@ impl Nav {
             }
         ));
         self.plot.update(|t| *t += 1);
+    }
+
+    pub fn toggle_tv(&self) {
+        let next = !self.tv_on.get_untracked();
+        if !next {
+            self.dismiss_record();
+            self.tv_boot.set(false);
+        } else {
+            self.tv_boot.set(true);
+            self.plot.update(|t| *t += 1);
+        }
+        self.tv_on.set(next);
+        if let Some(node) = document_opt().and_then(|d| d.document_element()) {
+            let _ = node.set_attribute("data-tv", if next { "on" } else { "off" });
+        }
+        self.announce(if next { "TV power on." } else { "TV standby." });
     }
 
     pub fn open_record(&self, id: &'static str) {

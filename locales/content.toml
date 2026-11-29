@@ -21,24 +21,19 @@ pt = "Disponível para novos projetos"
 pt-BR = "Disponível para novos projetos"
 
 [content.personal.brief.1]
-en = "I'm a software developer based in São Paulo, with experience in 3D applications, document automation, and infrastructure. At NewCAD, I develop features for a desktop CAD application used in interior design, working on scene editing, rendering performance, and the services that support the product."
-pt = "Sou desenvolvedor de software em São Paulo, com experiência em aplicações 3D, automação de documentos e infraestrutura. No NewCAD, desenvolvo funcionalidades para um aplicativo CAD voltado ao design de interiores. Trabalho na edição de cenas, no desempenho da renderização e nos serviços que dão suporte ao produto."
-pt-BR = "Sou desenvolvedor de software em São Paulo, com experiência em aplicações 3D, automação de documentos e infraestrutura. No NewCAD, desenvolvo funcionalidades para um aplicativo CAD voltado ao design de interiores. Trabalho na edição de cenas, no desempenho da renderização e nos serviços que dão suporte ao produto."
+en = "I build desktop CAD tools at NewCAD in São Paulo — mostly scene editing, rendering performance, and the backend services around them."
+pt = "Desenvolvo ferramentas CAD desktop no NewCAD, em São Paulo — focado em edição de cenas, performance de renderização e nos serviços ao redor do produto."
+pt-BR = "Desenvolvo ferramentas CAD desktop no NewCAD, em São Paulo — focado em edição de cenas, performance de renderização e nos serviços ao redor do produto."
 
 [content.personal.brief.2]
-en = "I began programming during my Systems Analysis and Development degree at Fatec in 2023. My professional experience includes translation, education, and 3D software. Alongside that work, I develop independent projects and maintain a two-node homelab where I host applications and manage their infrastructure."
-pt = "Comecei a programar em 2023, durante a graduação em Análise e Desenvolvimento de Sistemas na Fatec. Minha experiência profissional inclui os setores de tradução, educação e software 3D. Também desenvolvo projetos próprios e mantenho um homelab com dois nós, onde hospedo aplicações e administro a infraestrutura."
-pt-BR = "Comecei a programar em 2023, durante a graduação em Análise e Desenvolvimento de Sistemas na Fatec. Minha experiência profissional inclui os setores de tradução, educação e software 3D. Também desenvolvo projetos próprios e mantenho um homelab com dois nós, onde hospedo aplicações e administro a infraestrutura."
+en = "Outside work I tinker with 3D graphics, document tools, and a two-node homelab where I self-host my own stuff."
+pt = "Fora do trabalho, mexo com gráficos 3D, automação de documentos e um homelab de dois nós onde hospedo meus próprios projetos."
+pt-BR = "Fora do trabalho, mexo com gráficos 3D, automação de documentos e um homelab de dois nós onde hospedo meus próprios projetos."
 
 [content.personal.location]
 en = "São Paulo, Brazil"
 pt = "São Paulo, Brasil"
 pt-BR = "São Paulo, Brasil"
-
-[content.personal.portrait_alt]
-en = "Portrait of Kaik Mendes in a black T-shirt, with round glasses, short curly dark hair, and a short beard. A speaker and a bright window are visible behind him."
-pt = "Retrato de Kaik Mendes de camiseta preta, óculos redondos, cabelo escuro curto e cacheado e barba curta. Ao fundo aparecem um alto-falante e uma janela iluminada."
-pt-BR = "Retrato de Kaik Mendes de camiseta preta, óculos redondos, cabelo escuro curto e cacheado e barba curta. Ao fundo aparecem um alto-falante e uma janela iluminada."
 
 [content.personal.tagline]
 en = "A fellow openSUSE user and Persona enjoyer."
